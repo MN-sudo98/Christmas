@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Một tấm thiệp, một chút phép màu và một lời chúc Giáng sinh dành riêng cho NA.">
+  <title>Một mùa Giáng sinh dành cho NA</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <canvas id="winter" aria-hidden="true"></canvas>
+  <header class="page-header">
+    <a class="wordmark" href="./" aria-label="Thiệp Giáng sinh, trang đầu"><span aria-hidden="true">✳</span> winter wishes</a>
+    <button id="sound" class="sound-button" type="button" aria-pressed="false" hidden>
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="sound-label">Bật nhạc</span>
+    </button>
+  </header>
+  <main>
+    <section id="invitation" class="invitation" aria-labelledby="invitation-title">
+      <p class="intro-note">Một chút ấm áp, gửi đến bạn.</p>
+      <h1 id="invitation-title">Mùa của những<br>điều diệu kỳ.</h1>
+      <button id="open-card" class="card-button" type="button" aria-label="Mở thiệp Giáng sinh dành cho NA">
+        <span class="card">
+          <span class="card-border"></span>
+          <span class="card-topline">A little Christmas magic</span>
+          <svg class="card-tree" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="m100 8 3.5 8 8.5 1-6.5 5.5 2 8.5-7.5-4.5-7.5 4.5 2-8.5L88 17l8.5-1Z" fill="currentColor" stroke="none"/>
+            <path d="M100 38c-5 15-15 26-32 39 13-1 20-3 26-7-11 17-25 30-45 44 18-1 31-5 42-10-16 21-34 38-59 53 27 0 49-5 68-14 19 9 41 14 68 14-25-15-43-32-59-53 11 5 24 9 42 10-20-14-34-27-45-44 6 4 13 6 26 7-17-13-27-24-32-39Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 52v119m-11 5c7-3 15-3 22 0M71 83l29 14 28-14M56 124l44 15 44-15" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="84" cy="98" r="3" fill="#a34b43"/><circle cx="121" cy="125" r="3.5" fill="#a34b43"/><circle cx="79" cy="143" r="2.5" fill="#b39354"/>
+            <path d="m37 55 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm126 33 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#b39354"/>
+          </svg>
+          <span class="card-title">Merry<br>Christmas</span>
+          <span class="card-dedication">for <span class="recipient">NA</span>, with love</span>
+          <span class="card-corner" aria-hidden="true">✧</span>
+        </span>
+        <span class="open-prompt">Chạm để mở thiệp <span class="open-circle" aria-hidden="true">↗</span></span>
+      </button>
+    </section>
+    <section id="celebration" class="celebration" aria-labelledby="christmas-title" hidden>
+      <div class="scene-title"><p>Điều kỳ diệu được ghép từ những điều nhỏ bé</p><h1 id="christmas-title">Merry Christmas</h1></div>
+      <div id="greeting" class="greeting" role="status"><span class="greeting-star" aria-hidden="true">✧</span><h2 id="greeting-title"></h2><div id="greeting-lines"></div></div>
+      <button id="replay" class="replay-button" type="button"><span aria-hidden="true">↺</span> Xem lại phép màu</button>
+    </section>
+    <noscript><p class="noscript">Hãy bật JavaScript để mở thiệp và xem cây thông Giáng sinh.</p></noscript>
+  </main>
+  <footer class="page-footer"><span>Một lời chúc nhỏ. Một mùa thương lớn.</span><span class="footer-star" aria-hidden="true">✧</span><span>December, with love</span></footer>
+</body>
+</html>
