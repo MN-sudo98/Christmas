@@ -31,13 +31,13 @@ button { cursor: pointer; }
 .sound-bars i:nth-child(2) { animation-delay: -.4s !important; }
 .sound-bars i:nth-child(3) { animation-delay: -.7s !important; }
 main { position: relative; min-height: 100svh; }
-.invitation { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px 90px; text-align: center; transition: opacity .75s ease, transform 1s ease, filter 1s ease; }
+.invitation { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px 90px; text-align: center; transition: opacity .75s ease, transform 1s ease; }
 .intro-note { color: var(--muted); font-size: 12px; letter-spacing: .06em; margin: 0 0 16px; }
 .invitation h1 { margin: 0 0 30px; font-family: "Times New Roman", serif; font-weight: 400; font-size: clamp(35px, 4vw, 51px); line-height: 1.15; letter-spacing: -.035em; }
 .card-button { display: block; border: 0; background: none; padding: 0; color: inherit; perspective: 1000px; }
 .card-button > * { pointer-events: none; }
-.card { display: flex; position: relative; width: 290px; height: 365px; flex-direction: column; align-items: center; color: var(--pine); background: #f1ecdb; box-shadow: 0 0 100px #9dbb9b0d, 0 16px 50px #0009; transform: rotate(-5deg); transition: transform .6s ease, box-shadow .6s ease; overflow: hidden; }
-.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%237c7359' filter='url(%23n)' opacity='.45' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+.card { display: flex; position: relative; width: 290px; height: 365px; flex-direction: column; align-items: center; color: var(--pine); background: #f1ecdb; box-shadow: 0 0 36px #9dbb9b0d, 0 12px 32px #0009; transform: rotate(-5deg); transition: transform .6s ease, box-shadow .6s ease; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28; background-image: radial-gradient(#7c735924 1px, transparent 0), radial-gradient(#7c735916 1px, transparent 0); background-size: 6px 6px, 9px 9px; background-position: 0 0, 3px 4px; }
 .card-border { position: absolute; inset: 13px; border: 1px solid #244a3c38; }
 .card-topline { margin-top: 31px; font-family: Georgia, "Times New Roman", serif; font-size: 11px; font-style: italic; letter-spacing: .035em; }
 .card-tree { width: 152px; height: 152px; margin: 4px 0 -2px; }
@@ -45,11 +45,11 @@ main { position: relative; min-height: 100svh; }
 .card-dedication { margin-top: 21px; font: italic 12px Georgia, "Times New Roman", serif; color: #617061; }
 .recipient { font-style: normal; color: var(--pine); }
 .card-corner { position: absolute; right: 24px; bottom: 23px; color: #a58b50; font-size: 19px; }
-.card-button:hover .card { transform: rotate(-1deg) translateY(-5px); box-shadow: 0 0 100px #9dbb9b17, 0 20px 50px #0009; }
+.card-button:hover .card { transform: rotate(-1deg) translateY(-5px); box-shadow: 0 0 42px #9dbb9b17, 0 16px 36px #0009; }
 .open-prompt { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 35px; color: #c2c7bb; font-size: 12px; letter-spacing: .025em; }
 .open-circle { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #ffffff30; border-radius: 50%; color: var(--gold); font-size: 17px; transition: background .3s; }
 .card-button:hover .open-circle { background: #ffffff15; }
-body.opened .invitation { opacity: 0; transform: translateY(-22px) scale(1.05); filter: blur(7px); pointer-events: none; }
+body.opened .invitation { opacity: 0; transform: translateY(-22px) scale(1.05); pointer-events: none; }
 .celebration { position: absolute; inset: 0; min-height: 740px; text-align: center; pointer-events: none; }
 .scene-title { position: absolute; top: max(90px, 10vh); width: 100%; padding: 0 20px; opacity: 0; transition: opacity 2s ease; }
 .scene-title p { margin: 0 0 10px; font-size: 11px; color: var(--muted); letter-spacing: .025em; }
