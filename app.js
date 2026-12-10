@@ -1,10 +1,10 @@
 "use strict";
 
 const CONFIG = {
-  greetingTitle: "Giáng sinh an lành nhé!",
+  greetingTitle: "Có một Giáng sinh ở CBL an lành nhé:D",
   greetingLines: [
     "Chúc một mùa Giáng sinh thật ấm áp,",
-    "luôn rạng rỡ, bình an và thật nhiều niềm vui."
+    "luôn bình an và thật nhiều niềm vui..."
   ]
 };
 
