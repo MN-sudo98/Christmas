@@ -1,7 +1,7 @@
 "use strict";
 
 const CONFIG = {
-  greetingTitle: "Có một Giáng sinh ở CBL an lành nhé:D",
+  greetingTitle: "Giáng sinh ở CBL an lành nhé:D",
   greetingLines: [
     "Chúc một mùa Giáng sinh thật ấm áp,",
     "luôn bình an và thật nhiều niềm vui..."
@@ -12,6 +12,7 @@ const canvas = document.querySelector("#winter");
 const ctx = canvas.getContext("2d");
 const invitation = document.querySelector("#invitation");
 const celebration = document.querySelector("#celebration");
+const sceneStage = document.querySelector(".scene-stage");
 const openButton = document.querySelector("#open-card");
 const soundButton = document.querySelector("#sound");
 const soundLabel = document.querySelector("#sound-label");
@@ -26,6 +27,9 @@ const FRAME_INTERVAL = 14.5;
 let width = 0;
 let height = 0;
 let ratio = 1;
+let lastSnowWidth = 0;
+let lastSnowHeight = 0;
+let lastParticleMobile = null;
 let snowBuckets = [[], [], []];
 let particles = [];
 let projected = [];
@@ -154,10 +158,27 @@ function createParticles() {
 }
 
 function sceneLayout() {
-  const floor = height * .695;
-  const treeHeight = Math.min(height * .425, 440);
-  const radius = Math.min(width * .245, treeHeight * .43);
-  return { x: width * (width < 600 ? .435 : .46), floor, treeHeight, radius };
+  const isCompact = width < 600;
+  const stageRect = sceneStage && !celebration.hidden ? sceneStage.getBoundingClientRect() : null;
+
+  let floor = height * .695;
+  let treeHeight = Math.min(height * .425, 440);
+  if (stageRect && stageRect.height > 0) {
+    const stageTop = stageRect.top + window.scrollY;
+    const starHeadroom = isCompact ? 48 : 54;
+    const giftFootroom = 32;
+    const available = Math.max(110, stageRect.height - starHeadroom - giftFootroom);
+    treeHeight = isCompact
+      ? Math.min(available, width * .82, 340)
+      : Math.min(available, height * .425, 440);
+    const extraSpace = Math.max(0, stageRect.height - starHeadroom - treeHeight - giftFootroom);
+    floor = stageTop + starHeadroom + extraSpace * .52 + treeHeight;
+  }
+
+  const snowmanSize = Math.min(35, width * .066, treeHeight * .13);
+  const radius = Math.min(width * (isCompact ? .24 : .245), treeHeight * .43);
+  const x = isCompact ? Math.max(radius + 18, width * .5 - snowmanSize * 1.45) : width * .46;
+  return { x, floor, treeHeight, radius, snowmanSize };
 }
 
 function ellipse(targetCtx, x, y, rx, ry, color) {
@@ -194,8 +215,9 @@ function drawGift(targetCtx, x, y, size, color, ribbon, tilt) {
 }
 
 function drawSnowman(targetCtx, layout) {
-  const size = Math.min(35, width * .066);
-  const x = layout.x + layout.radius + size * 1.9;
+  const size = layout.snowmanSize;
+  const gap = width < 600 ? 2.05 : 1.9;
+  const x = Math.min(width - size * 1.9, layout.x + layout.radius + size * gap);
   const y = layout.floor + 5;
   targetCtx.save();
   targetCtx.translate(x, y);
@@ -311,7 +333,7 @@ function buildStaticLayers() {
   frontStaticCanvas.height = canvas.height;
   const frontCtx = frontStaticCanvas.getContext("2d");
   frontCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const giftSize = Math.min(43, width * .083);
+  const giftSize = Math.min(43, width * .083, layout.treeHeight * .16);
   drawGift(frontCtx, layout.x - giftSize * 1.5, layout.floor + 13, giftSize * .9, "#345849", "#c5ac73", -.08);
   drawGift(frontCtx, layout.x + giftSize * .85, layout.floor + 10, giftSize * .84, "#c8b88e", "#f0e4c8", .08);
   drawGift(frontCtx, layout.x + giftSize * .05, layout.floor + 26, giftSize * 1.12, "#8d3e3e", "#d5b77a", -.04);
@@ -321,28 +343,38 @@ function buildStaticLayers() {
 }
 
 function resize() {
-  width = window.innerWidth;
-  height = Math.max(window.innerHeight, opened ? 740 : 0);
+  width = document.documentElement.clientWidth || window.innerWidth;
+  height = Math.max(window.innerHeight, document.body.offsetHeight);
   ratio = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
-  canvas.style.height = `${height}px`;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  snowBuckets = [[], [], []];
-  const snowCount = reducedMotion.matches ? 40 : Math.min(130, Math.round(width / 10));
-  for (let i = 0; i < snowCount; i++) {
-    const bucket = i % SNOW_ALPHAS.length;
-    snowBuckets[bucket].push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: .5 + Math.random() * 1.6,
-      speed: 9 + Math.random() * 23,
-      drift: Math.random() * TAU
-    });
+  const shouldRebuildSnow = !snowBuckets[0].length
+    || Math.abs(width - lastSnowWidth) > 2
+    || Math.abs(height - lastSnowHeight) > 120;
+  if (shouldRebuildSnow) {
+    lastSnowWidth = width;
+    lastSnowHeight = height;
+    snowBuckets = [[], [], []];
+    const snowCount = reducedMotion.matches ? 40 : Math.min(130, Math.round(width / 10));
+    for (let i = 0; i < snowCount; i++) {
+      const bucket = i % SNOW_ALPHAS.length;
+      snowBuckets[bucket].push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: .5 + Math.random() * 1.6,
+        speed: 9 + Math.random() * 23,
+        drift: Math.random() * TAU
+      });
+    }
   }
 
-  if (!particles.length) createParticles();
+  const isMobile = width < 600;
+  if (!particles.length || lastParticleMobile !== isMobile) {
+    lastParticleMobile = isMobile;
+    createParticles();
+  }
   buildStaticLayers();
   if (reducedMotion.matches) render(performance.now());
 }
@@ -393,7 +425,7 @@ function drawScene(time, delta) {
   const sine = Math.sin(rotation);
   const fadeIn = Math.min(1, elapsed * 1.5);
   const baseY = layout.floor - layout.treeHeight;
-  const centerY = height * .5;
+  const centerY = layout.floor - layout.treeHeight * .5;
 
   for (let i = 0; i < particles.length; i++) {
     const particle = particles[i];
@@ -414,7 +446,7 @@ function drawScene(time, delta) {
 
   projected.sort((a, b) => a.z - b.z);
 
-  const textScale = Math.max(.8, Math.min(1.15, layout.treeHeight / 350));
+  const textScale = Math.max(.62, Math.min(1.15, Math.min(layout.treeHeight / 350, layout.radius / 145)));
   const scaleFactor = textScale / BASE_FONT_SIZE;
   const flicker = progress < .8;
   const flickerTick = flicker ? Math.floor(time / 120) : 0;
